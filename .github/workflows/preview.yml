@@ -1,0 +1,39 @@
+name: preview
+
+on:
+  pull_request:
+    paths: ["main.bicep", "modules/**", "environments/**"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  what-if:
+    # Skipped for forks, and until the Azure settings from the README exist.
+    if: github.event.pull_request.head.repo.full_name == github.repository && vars.AZURE_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, prod]
+    env:
+      AKS_ADMIN_GROUP_ID: ${{ vars.AKS_ADMIN_GROUP_ID }}
+      ALERT_EMAIL: ${{ vars.ALERT_EMAIL }}
+      API_ALLOWED_RANGES: ${{ vars.API_ALLOWED_RANGES }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Show what would change
+        env:
+          TARGET: ${{ matrix.environment }}
+        run: |
+          set -o pipefail
+          az deployment sub what-if --location canadacentral --name "platform-$TARGET" \
+            --parameters "environments/$TARGET.bicepparam" | tee what-if.txt
+          { echo "### $TARGET"; echo '```'; tail -c 60000 what-if.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

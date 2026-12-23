@@ -1,0 +1,918 @@
+{
+  "predictedResources": [
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod",
+      "type": "Microsoft.Resources/resourceGroups",
+      "name": "platform-prod",
+      "apiVersion": "2025-04-01",
+      "location": "canadacentral",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Network/publicIPAddresses/platform-prod-outbound",
+      "type": "Microsoft.Network/publicIPAddresses",
+      "name": "platform-prod-outbound",
+      "apiVersion": "2025-07-01",
+      "location": "canadacentral",
+      "sku": {
+        "name": "Standard"
+      },
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "zones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "properties": {
+        "publicIPAllocationMethod": "Static"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Network/natGateways/platform-prod",
+      "type": "Microsoft.Network/natGateways",
+      "name": "platform-prod",
+      "apiVersion": "2025-07-01",
+      "location": "canadacentral",
+      "sku": {
+        "name": "Standard"
+      },
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "idleTimeoutInMinutes": 10,
+        "publicIpAddresses": [
+          {
+            "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Network/publicIPAddresses/platform-prod-outbound"
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Network/networkSecurityGroups/platform-prod-nodes",
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "name": "platform-prod-nodes",
+      "apiVersion": "2025-07-01",
+      "location": "canadacentral",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "securityRules": []
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Network/virtualNetworks/platform-prod",
+      "type": "Microsoft.Network/virtualNetworks",
+      "name": "platform-prod",
+      "apiVersion": "2025-07-01",
+      "location": "canadacentral",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "10.41.0.0/20"
+          ]
+        },
+        "subnets": [
+          {
+            "name": "nodes",
+            "properties": {
+              "addressPrefix": "10.41.0.0/22",
+              "natGateway": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Network/natGateways/platform-prod"
+              },
+              "networkSecurityGroup": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Network/networkSecurityGroups/platform-prod-nodes"
+              },
+              "defaultOutboundAccess": false
+            }
+          },
+          {
+            "name": "endpoints",
+            "properties": {
+              "addressPrefix": "10.41.4.0/24",
+              "networkSecurityGroup": {
+                "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Network/networkSecurityGroups/platform-prod-nodes"
+              },
+              "defaultOutboundAccess": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.OperationalInsights/workspaces/platform-prod",
+      "type": "Microsoft.OperationalInsights/workspaces",
+      "name": "platform-prod",
+      "apiVersion": "2025-07-01",
+      "location": "canadacentral",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "sku": {
+          "name": "PerGB2018"
+        },
+        "retentionInDays": 90,
+        "workspaceCapping": {
+          "dailyQuotaGb": -1
+        },
+        "features": {
+          "disableLocalAuth": true
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Insights/actionGroups/platform-prod",
+      "type": "Microsoft.Insights/actionGroups",
+      "name": "platform-prod",
+      "apiVersion": "2023-01-01",
+      "location": "global",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "groupShortName": "platform-pro",
+        "enabled": true,
+        "emailReceivers": [
+          {
+            "name": "platform-team",
+            "emailAddress": "platform-team@example.com",
+            "useCommonAlertSchema": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ManagedIdentity/userAssignedIdentities/platform-prod",
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities",
+      "name": "platform-prod",
+      "apiVersion": "2024-11-30",
+      "location": "canadacentral",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      }
+    },
+    {
+      "id": "[if(equals(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/virtualNetworks/subnets', last(split(reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.vnetId.value, '/')), 'nodes'), '/'), tenantResourceId('Microsoft.Authorization/roleAssignments', guid(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/virtualNetworks/subnets', last(split(reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.vnetId.value, '/')), 'nodes'), '/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ManagedIdentity/userAssignedIdentities/platform-prod', '4d97b98b-1d4f-4787-a291-c67834d212e7')), extensionResourceId(if(startsWith(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/virtualNetworks/subnets', last(split(reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.vnetId.value, '/')), 'nodes'), '/'), resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/virtualNetworks/subnets', last(split(reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.vnetId.value, '/')), 'nodes'), concat('/subscriptions/', '11111111-1111-1111-1111-111111111111', '/resourceGroups/', 'platform-prod', '/providers/', resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/virtualNetworks/subnets', last(split(reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.vnetId.value, '/')), 'nodes'))), 'Microsoft.Authorization/roleAssignments', guid(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/virtualNetworks/subnets', last(split(reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.vnetId.value, '/')), 'nodes'), '/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ManagedIdentity/userAssignedIdentities/platform-prod', '4d97b98b-1d4f-4787-a291-c67834d212e7')))]",
+      "type": "Microsoft.Authorization/roleAssignments",
+      "name": "[guid(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/virtualNetworks/subnets', last(split(reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.vnetId.value, '/')), 'nodes'), '/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ManagedIdentity/userAssignedIdentities/platform-prod', '4d97b98b-1d4f-4787-a291-c67834d212e7')]",
+      "apiVersion": "2022-04-01",
+      "properties": {
+        "principalId": "[reference('/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ManagedIdentity/userAssignedIdentities/platform-prod', '2024-11-30').principalId]",
+        "principalType": "ServicePrincipal",
+        "roleDefinitionId": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/roleDefinitions/4d97b98b-1d4f-4787-a291-c67834d212e7"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerService/managedClusters/platform-prod",
+      "type": "Microsoft.ContainerService/managedClusters",
+      "name": "platform-prod",
+      "apiVersion": "2026-06-01",
+      "location": "canadacentral",
+      "sku": {
+        "name": "Base",
+        "tier": "Standard"
+      },
+      "identity": {
+        "type": "UserAssigned",
+        "userAssignedIdentities": {
+          "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ManagedIdentity/userAssignedIdentities/platform-prod": {}
+        }
+      },
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "dnsPrefix": "platform-prod",
+        "kubernetesVersion": "1.36",
+        "nodeResourceGroup": "platform-prod-nodes",
+        "disableLocalAccounts": true,
+        "enableRBAC": true,
+        "aadProfile": {
+          "managed": true,
+          "enableAzureRBAC": true
+        },
+        "apiServerAccessProfile": {
+          "enablePrivateCluster": true
+        },
+        "oidcIssuerProfile": {
+          "enabled": true
+        },
+        "securityProfile": {
+          "workloadIdentity": {
+            "enabled": true
+          }
+        },
+        "networkProfile": {
+          "networkPlugin": "azure",
+          "networkPluginMode": "overlay",
+          "networkDataplane": "cilium",
+          "networkPolicy": "cilium",
+          "loadBalancerSku": "standard",
+          "outboundType": "userAssignedNATGateway",
+          "podCidr": "192.168.0.0/16",
+          "serviceCidr": "172.16.0.0/16",
+          "dnsServiceIP": "172.16.0.10"
+        },
+        "agentPoolProfiles": [
+          {
+            "name": "system",
+            "mode": "System",
+            "type": "VirtualMachineScaleSets",
+            "osSKU": "AzureLinux",
+            "vmSize": "Standard_D4ds_v5",
+            "vnetSubnetID": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.nodeSubnetId.value]",
+            "availabilityZones": [
+              "1",
+              "2",
+              "3"
+            ],
+            "enableAutoScaling": true,
+            "minCount": 3,
+            "maxCount": 5,
+            "nodeTaints": [
+              "CriticalAddonsOnly=true:NoSchedule"
+            ],
+            "upgradeSettings": {
+              "maxSurge": "33%"
+            }
+          }
+        ],
+        "autoUpgradeProfile": {
+          "upgradeChannel": "patch",
+          "nodeOSUpgradeChannel": "NodeImage"
+        },
+        "addonProfiles": {
+          "azurepolicy": {
+            "enabled": true
+          },
+          "azureKeyvaultSecretsProvider": {
+            "enabled": true,
+            "config": {
+              "enableSecretRotation": "true",
+              "rotationPollInterval": "2m"
+            }
+          },
+          "omsagent": {
+            "enabled": true,
+            "config": {
+              "logAnalyticsWorkspaceResourceID": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('monitoring-{0}', uniqueString('monitoring', deployment().name))), '2025-04-01').outputs.workspaceId.value]",
+              "useAADAuth": "true"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerService/managedClusters/platform-prod/agentPools/general",
+      "type": "Microsoft.ContainerService/managedClusters/agentPools",
+      "name": "platform-prod/general",
+      "apiVersion": "2026-06-01",
+      "properties": {
+        "mode": "User",
+        "type": "VirtualMachineScaleSets",
+        "osSKU": "AzureLinux",
+        "vmSize": "Standard_D4ds_v5",
+        "vnetSubnetID": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.nodeSubnetId.value]",
+        "availabilityZones": [
+          "1",
+          "2",
+          "3"
+        ],
+        "enableAutoScaling": true,
+        "minCount": 3,
+        "maxCount": 15,
+        "scaleSetPriority": "Regular",
+        "scaleSetEvictionPolicy": null,
+        "spotMaxPrice": null,
+        "nodeTaints": [],
+        "upgradeSettings": {
+          "maxSurge": "33%"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerService/managedClusters/platform-prod/agentPools/spot",
+      "type": "Microsoft.ContainerService/managedClusters/agentPools",
+      "name": "platform-prod/spot",
+      "apiVersion": "2026-06-01",
+      "properties": {
+        "mode": "User",
+        "type": "VirtualMachineScaleSets",
+        "osSKU": "AzureLinux",
+        "vmSize": "Standard_D4ds_v5",
+        "vnetSubnetID": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.nodeSubnetId.value]",
+        "availabilityZones": [
+          "1",
+          "2",
+          "3"
+        ],
+        "enableAutoScaling": true,
+        "minCount": 0,
+        "maxCount": 10,
+        "scaleSetPriority": "Spot",
+        "scaleSetEvictionPolicy": "Delete",
+        "spotMaxPrice": -1,
+        "nodeTaints": [
+          "kubernetes.azure.com/scalesetpriority=spot:NoSchedule"
+        ],
+        "upgradeSettings": null
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerService/managedClusters/platform-prod/maintenanceConfigurations/aksManagedAutoUpgradeSchedule",
+      "type": "Microsoft.ContainerService/managedClusters/maintenanceConfigurations",
+      "name": "platform-prod/aksManagedAutoUpgradeSchedule",
+      "apiVersion": "2026-06-01",
+      "properties": {
+        "maintenanceWindow": {
+          "schedule": {
+            "weekly": {
+              "dayOfWeek": "Sunday",
+              "intervalWeeks": 1
+            }
+          },
+          "startTime": "06:00",
+          "utcOffset": "+00:00",
+          "durationHours": 4
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerService/managedClusters/platform-prod/maintenanceConfigurations/aksManagedNodeOSUpgradeSchedule",
+      "type": "Microsoft.ContainerService/managedClusters/maintenanceConfigurations",
+      "name": "platform-prod/aksManagedNodeOSUpgradeSchedule",
+      "apiVersion": "2026-06-01",
+      "properties": {
+        "maintenanceWindow": {
+          "schedule": {
+            "weekly": {
+              "dayOfWeek": "Sunday",
+              "intervalWeeks": 1
+            }
+          },
+          "startTime": "06:00",
+          "utcOffset": "+00:00",
+          "durationHours": 4
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerService/managedClusters/platform-prod/providers/Microsoft.Authorization/roleAssignments/732ebf76-e81d-535c-ad07-d8880ebe6cb6",
+      "type": "Microsoft.Authorization/roleAssignments",
+      "name": "732ebf76-e81d-535c-ad07-d8880ebe6cb6",
+      "apiVersion": "2022-04-01",
+      "properties": {
+        "principalId": "00000000-0000-0000-0000-000000000000",
+        "principalType": "Group",
+        "roleDefinitionId": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/roleDefinitions/b1ff04bb-8a4e-4dc4-8eb5-8693973ce19b"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerService/managedClusters/platform-prod/providers/Microsoft.Insights/diagnosticSettings/control-plane",
+      "type": "Microsoft.Insights/diagnosticSettings",
+      "name": "control-plane",
+      "apiVersion": "2021-05-01-preview",
+      "properties": {
+        "logs": [
+          {
+            "category": "kube-audit-admin",
+            "enabled": true
+          },
+          {
+            "category": "guard",
+            "enabled": true
+          },
+          {
+            "category": "cluster-autoscaler",
+            "enabled": true
+          },
+          {
+            "category": "kube-controller-manager",
+            "enabled": true
+          }
+        ],
+        "workspaceId": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('monitoring-{0}', uniqueString('monitoring', deployment().name))), '2025-04-01').outputs.workspaceId.value]",
+        "logAnalyticsDestinationType": "Dedicated"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Insights/dataCollectionRules/platform-prod-containers",
+      "type": "Microsoft.Insights/dataCollectionRules",
+      "name": "platform-prod-containers",
+      "apiVersion": "2024-03-11",
+      "location": "canadacentral",
+      "kind": "Linux",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "dataSources": {
+          "extensions": [
+            {
+              "name": "ContainerInsightsExtension",
+              "extensionName": "ContainerInsights",
+              "streams": [
+                "Microsoft-ContainerInsights-Group-Default"
+              ],
+              "extensionSettings": {
+                "dataCollectionSettings": {
+                  "interval": "1m",
+                  "namespaceFilteringMode": "Off",
+                  "enableContainerLogV2": true
+                }
+              }
+            }
+          ]
+        },
+        "destinations": {
+          "logAnalytics": [
+            {
+              "name": "workspace",
+              "workspaceResourceId": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('monitoring-{0}', uniqueString('monitoring', deployment().name))), '2025-04-01').outputs.workspaceId.value]"
+            }
+          ]
+        },
+        "dataFlows": [
+          {
+            "streams": [
+              "Microsoft-ContainerInsights-Group-Default"
+            ],
+            "destinations": [
+              "workspace"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerService/managedClusters/platform-prod/providers/Microsoft.Insights/dataCollectionRuleAssociations/ContainerInsightsExtension",
+      "type": "Microsoft.Insights/dataCollectionRuleAssociations",
+      "name": "ContainerInsightsExtension",
+      "apiVersion": "2024-03-11",
+      "properties": {
+        "dataCollectionRuleId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Insights/dataCollectionRules/platform-prod-containers"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerRegistry/registries/platformprodlbmdmu",
+      "type": "Microsoft.ContainerRegistry/registries",
+      "name": "platformprodlbmdmu",
+      "apiVersion": "2025-11-01",
+      "location": "canadacentral",
+      "sku": {
+        "name": "Premium"
+      },
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "adminUserEnabled": false,
+        "publicNetworkAccess": "Disabled"
+      }
+    },
+    {
+      "id": "[extensionResourceId('/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerRegistry/registries/platformprodlbmdmu', 'Microsoft.Authorization/roleAssignments', guid('/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerRegistry/registries/platformprodlbmdmu', reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.kubeletObjectId.value, '7f951dda-4ed3-4680-a7ca-43fe172d538d'))]",
+      "type": "Microsoft.Authorization/roleAssignments",
+      "name": "[guid('/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerRegistry/registries/platformprodlbmdmu', reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.kubeletObjectId.value, '7f951dda-4ed3-4680-a7ca-43fe172d538d')]",
+      "apiVersion": "2022-04-01",
+      "properties": {
+        "principalId": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.kubeletObjectId.value]",
+        "principalType": "ServicePrincipal",
+        "roleDefinitionId": "/subscriptions/11111111-1111-1111-1111-111111111111/providers/Microsoft.Authorization/roleDefinitions/7f951dda-4ed3-4680-a7ca-43fe172d538d"
+      }
+    },
+    {
+      "id": "[resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/privateDnsZones/virtualNetworkLinks', filter(split(format('{0}/{1}', format('privatelink{0}', environment().suffixes.acrLoginServer), 'cluster'), '/'), lambda('x', not(empty(lambdaVariables('x')))))[0], filter(split(format('{0}/{1}', format('privatelink{0}', environment().suffixes.acrLoginServer), 'cluster'), '/'), lambda('x', not(empty(lambdaVariables('x')))))[1])]",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+      "name": "[format('{0}/{1}', format('privatelink{0}', environment().suffixes.acrLoginServer), 'cluster')]",
+      "apiVersion": "2024-06-01",
+      "location": "global",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "registrationEnabled": false,
+        "virtualNetwork": {
+          "id": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.vnetId.value]"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Network/privateEndpoints/platformprodlbmdmu-registry",
+      "type": "Microsoft.Network/privateEndpoints",
+      "name": "platformprodlbmdmu-registry",
+      "apiVersion": "2025-07-01",
+      "location": "canadacentral",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "subnet": {
+          "id": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.endpointSubnetId.value]"
+        },
+        "privateLinkServiceConnections": [
+          {
+            "name": "registry",
+            "properties": {
+              "privateLinkServiceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.ContainerRegistry/registries/platformprodlbmdmu",
+              "groupIds": [
+                "registry"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Network/privateEndpoints/platformprodlbmdmu-registry/privateDnsZoneGroups/default",
+      "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+      "name": "platformprodlbmdmu-registry/default",
+      "apiVersion": "2025-07-01",
+      "properties": {
+        "privateDnsZoneConfigs": [
+          {
+            "name": "registry",
+            "properties": {
+              "privateDnsZoneId": "[resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/privateDnsZones', format('privatelink{0}', environment().suffixes.acrLoginServer))]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "[resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/privateDnsZones', format('privatelink{0}', environment().suffixes.acrLoginServer))]",
+      "type": "Microsoft.Network/privateDnsZones",
+      "name": "[format('privatelink{0}', environment().suffixes.acrLoginServer)]",
+      "apiVersion": "2024-06-01",
+      "location": "global",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.KeyVault/vaults/platform-prod-lbmdmu",
+      "type": "Microsoft.KeyVault/vaults",
+      "name": "platform-prod-lbmdmu",
+      "apiVersion": "2026-02-01",
+      "location": "canadacentral",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "tenantId": "22222222-2222-2222-2222-222222222222",
+        "sku": {
+          "family": "A",
+          "name": "standard"
+        },
+        "enableRbacAuthorization": true,
+        "enableSoftDelete": true,
+        "softDeleteRetentionInDays": 90,
+        "enablePurgeProtection": true,
+        "publicNetworkAccess": "Disabled"
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.KeyVault/vaults/platform-prod-lbmdmu/providers/Microsoft.Insights/diagnosticSettings/audit",
+      "type": "Microsoft.Insights/diagnosticSettings",
+      "name": "audit",
+      "apiVersion": "2021-05-01-preview",
+      "properties": {
+        "workspaceId": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('monitoring-{0}', uniqueString('monitoring', deployment().name))), '2025-04-01').outputs.workspaceId.value]",
+        "logs": [
+          {
+            "category": "AuditEvent",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "[resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/privateDnsZones/virtualNetworkLinks', filter(split(format('{0}/{1}', format('privatelink{0}', replace(environment().suffixes.keyvaultDns, '.vault.', '.vaultcore.')), 'cluster'), '/'), lambda('x', not(empty(lambdaVariables('x')))))[0], filter(split(format('{0}/{1}', format('privatelink{0}', replace(environment().suffixes.keyvaultDns, '.vault.', '.vaultcore.')), 'cluster'), '/'), lambda('x', not(empty(lambdaVariables('x')))))[1])]",
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+      "name": "[format('{0}/{1}', format('privatelink{0}', replace(environment().suffixes.keyvaultDns, '.vault.', '.vaultcore.')), 'cluster')]",
+      "apiVersion": "2024-06-01",
+      "location": "global",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "registrationEnabled": false,
+        "virtualNetwork": {
+          "id": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.vnetId.value]"
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Network/privateEndpoints/platform-prod-lbmdmu-vault",
+      "type": "Microsoft.Network/privateEndpoints",
+      "name": "platform-prod-lbmdmu-vault",
+      "apiVersion": "2025-07-01",
+      "location": "canadacentral",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "subnet": {
+          "id": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.endpointSubnetId.value]"
+        },
+        "privateLinkServiceConnections": [
+          {
+            "name": "vault",
+            "properties": {
+              "privateLinkServiceId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.KeyVault/vaults/platform-prod-lbmdmu",
+              "groupIds": [
+                "vault"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/platform-prod/providers/Microsoft.Network/privateEndpoints/platform-prod-lbmdmu-vault/privateDnsZoneGroups/default",
+      "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+      "name": "platform-prod-lbmdmu-vault/default",
+      "apiVersion": "2025-07-01",
+      "properties": {
+        "privateDnsZoneConfigs": [
+          {
+            "name": "vault",
+            "properties": {
+              "privateDnsZoneId": "[resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/privateDnsZones', format('privatelink{0}', replace(environment().suffixes.keyvaultDns, '.vault.', '.vaultcore.')))]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "[resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Network/privateDnsZones', format('privatelink{0}', replace(environment().suffixes.keyvaultDns, '.vault.', '.vaultcore.')))]",
+      "type": "Microsoft.Network/privateDnsZones",
+      "name": "[format('privatelink{0}', replace(environment().suffixes.keyvaultDns, '.vault.', '.vaultcore.'))]",
+      "apiVersion": "2024-06-01",
+      "location": "global",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      }
+    },
+    {
+      "id": "[resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Insights/metricAlerts', format('{0}-{1}', reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.name.value, 'kube_node_status_condition'))]",
+      "type": "Microsoft.Insights/metricAlerts",
+      "name": "[format('{0}-{1}', reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.name.value, 'kube_node_status_condition')]",
+      "apiVersion": "2026-01-01",
+      "location": "global",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "description": "At least one node is not ready.",
+        "severity": 1,
+        "enabled": true,
+        "scopes": [
+          "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.id.value]"
+        ],
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT15M",
+        "criteria": {
+          "odata.type": "Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria",
+          "allOf": [
+            {
+              "criterionType": "StaticThresholdCriterion",
+              "name": "kube_node_status_condition",
+              "metricNamespace": "Microsoft.ContainerService/managedClusters",
+              "metricName": "kube_node_status_condition",
+              "operator": "GreaterThan",
+              "threshold": 0,
+              "timeAggregation": "Average",
+              "dimensions": [
+                {
+                  "name": "status2",
+                  "operator": "Include",
+                  "values": [
+                    "NotReady"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "actions": [
+          {
+            "actionGroupId": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('monitoring-{0}', uniqueString('monitoring', deployment().name))), '2025-04-01').outputs.actionGroupId.value]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "[resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Insights/metricAlerts', format('{0}-{1}', reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.name.value, 'kube_pod_status_phase'))]",
+      "type": "Microsoft.Insights/metricAlerts",
+      "name": "[format('{0}-{1}', reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.name.value, 'kube_pod_status_phase')]",
+      "apiVersion": "2026-01-01",
+      "location": "global",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "description": "Pods are pending. Check cluster capacity and the autoscaler limits.",
+        "severity": 2,
+        "enabled": true,
+        "scopes": [
+          "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.id.value]"
+        ],
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT15M",
+        "criteria": {
+          "odata.type": "Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria",
+          "allOf": [
+            {
+              "criterionType": "StaticThresholdCriterion",
+              "name": "kube_pod_status_phase",
+              "metricNamespace": "Microsoft.ContainerService/managedClusters",
+              "metricName": "kube_pod_status_phase",
+              "operator": "GreaterThan",
+              "threshold": 5,
+              "timeAggregation": "Average",
+              "dimensions": [
+                {
+                  "name": "phase",
+                  "operator": "Include",
+                  "values": [
+                    "Pending"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "actions": [
+          {
+            "actionGroupId": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('monitoring-{0}', uniqueString('monitoring', deployment().name))), '2025-04-01').outputs.actionGroupId.value]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "[resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Insights/metricAlerts', format('{0}-{1}', reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.name.value, 'node_memory_working_set_percentage'))]",
+      "type": "Microsoft.Insights/metricAlerts",
+      "name": "[format('{0}-{1}', reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.name.value, 'node_memory_working_set_percentage')]",
+      "apiVersion": "2026-01-01",
+      "location": "global",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "description": "Node memory is nearly full, so pods may be evicted.",
+        "severity": 2,
+        "enabled": true,
+        "scopes": [
+          "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.id.value]"
+        ],
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT15M",
+        "criteria": {
+          "odata.type": "Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria",
+          "allOf": [
+            {
+              "criterionType": "StaticThresholdCriterion",
+              "name": "node_memory_working_set_percentage",
+              "metricNamespace": "Microsoft.ContainerService/managedClusters",
+              "metricName": "node_memory_working_set_percentage",
+              "operator": "GreaterThan",
+              "threshold": 90,
+              "timeAggregation": "Average",
+              "dimensions": []
+            }
+          ]
+        },
+        "actions": [
+          {
+            "actionGroupId": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('monitoring-{0}', uniqueString('monitoring', deployment().name))), '2025-04-01').outputs.actionGroupId.value]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "[resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Insights/metricAlerts', format('{0}-{1}', reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.name.value, 'node_disk_usage_percentage'))]",
+      "type": "Microsoft.Insights/metricAlerts",
+      "name": "[format('{0}-{1}', reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.name.value, 'node_disk_usage_percentage')]",
+      "apiVersion": "2026-01-01",
+      "location": "global",
+      "tags": {
+        "platform": "platform",
+        "environment": "prod",
+        "costCentre": "engineering",
+        "managedBy": "bicep"
+      },
+      "properties": {
+        "description": "A node disk is nearly full. Image pulls will start to fail.",
+        "severity": 2,
+        "enabled": true,
+        "scopes": [
+          "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.id.value]"
+        ],
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT15M",
+        "criteria": {
+          "odata.type": "Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria",
+          "allOf": [
+            {
+              "criterionType": "StaticThresholdCriterion",
+              "name": "node_disk_usage_percentage",
+              "metricNamespace": "Microsoft.ContainerService/managedClusters",
+              "metricName": "node_disk_usage_percentage",
+              "operator": "GreaterThan",
+              "threshold": 85,
+              "timeAggregation": "Average",
+              "dimensions": []
+            }
+          ]
+        },
+        "actions": [
+          {
+            "actionGroupId": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('monitoring-{0}', uniqueString('monitoring', deployment().name))), '2025-04-01').outputs.actionGroupId.value]"
+          }
+        ]
+      }
+    }
+  ],
+  "diagnostics": [],
+  "outputs": {
+    "resourceGroupName": "platform-prod",
+    "vaultName": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('vault-{0}', uniqueString('vault', deployment().name))), '2025-04-01').outputs.name.value]",
+    "registryLoginServer": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('registry-{0}', uniqueString('registry', deployment().name))), '2025-04-01').outputs.loginServer.value]",
+    "clusterName": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.name.value]",
+    "oidcIssuerUrl": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('cluster-{0}', uniqueString('cluster', deployment().name))), '2025-04-01').outputs.oidcIssuerUrl.value]",
+    "outboundIp": "[reference(resourceId('11111111-1111-1111-1111-111111111111', 'platform-prod', 'Microsoft.Resources/deployments', format('network-{0}', uniqueString('network', deployment().name))), '2025-04-01').outputs.outboundIp.value]"
+  }
+}

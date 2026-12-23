@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  BICEP_VERSION: v0.50.24
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install Bicep
+        run: |
+          mkdir -p "$HOME/bin"
+          curl -sSfL -o "$HOME/bin/bicep" \
+            "https://github.com/Azure/bicep/releases/download/$BICEP_VERSION/bicep-linux-x64"
+          chmod +x "$HOME/bin/bicep"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+      - run: bash scripts/lint.sh
+      - run: bash scripts/snapshot.sh validate
+      - run: pip install pytest ruff
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
